@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ぶんぶん商品券 対象店舗マップ</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+    <link rel="stylesheet" href="./styles.css?v=2">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <header class="header">
+          <p class="eyebrow">国分寺市</p>
+          <h1>ぶんぶん商品券 対象店舗マップ</h1>
+          <div class="meta">
+            <span id="store-count">0店舗</span>
+            <span id="pin-count">0ピン</span>
+          </div>
+        </header>
+
+        <section class="controls">
+          <label for="query">店舗名・住所検索</label>
+          <input id="query" type="search" placeholder="例: 国分寺駅, 南町, カフェ">
+
+          <label for="category">カテゴリ</label>
+          <select id="category">
+            <option value="">すべて</option>
+          </select>
+
+          <div class="actions">
+            <button id="fit-visible" type="button">表示中に合わせる</button>
+            <button id="show-missing" type="button">位置未取得のみ</button>
+          </div>
+        </section>
+
+        <section class="status">
+          <div class="progress">
+            <div id="progress-bar"></div>
+          </div>
+          <p id="status-text">店舗データを読み込み中...</p>
+        </section>
+
+        <section class="list" id="store-list" aria-label="対象店舗一覧"></section>
+      </aside>
+
+      <section class="map-wrap">
+        <div id="map"></div>
+        <div class="map-placeholder" id="map-placeholder">
+          <div>
+            <h2>地図データを読み込み中</h2>
+            <p>店舗データと位置情報を確認しています。</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./vendor/leaflet/leaflet.js"></script>
+    <script src="./app.js?v=3"></script>
+  </body>
+</html>
